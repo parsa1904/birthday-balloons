@@ -1,0 +1,383 @@
+/* ===== ریست و پایه ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, 'Iranian Sans', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  direction: rtl;
+}
+
+/* ===== مدیریت صفحه‌ها ===== */
+.screen {
+  display: none;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== دکمه‌ی اصلی ===== */
+.btn-primary {
+  background: #ffd700;
+  color: #3b1c6e;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 28px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== صفحه شروع ===== */
+#intro-screen {
+  background: linear-gradient(135deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.intro-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 36px 32px;
+  border-radius: 24px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  animation: fadeInUp 0.7s ease-out;
+}
+
+.intro-emoji {
+  font-size: 52px;
+  margin-bottom: 14px;
+}
+
+.intro-card h1 {
+  font-size: 22px;
+  color: #3a1c71;
+  margin-bottom: 10px;
+}
+
+.intro-card p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 22px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== صفحه بادکنک‌ها ===== */
+#balloon-screen {
+  background: linear-gradient(180deg, #e0f7fa 0%, #b2ebf2 45%, #fff9c4 100%);
+  overflow: hidden;
+}
+
+.top-bar {
+  text-align: center;
+  padding: 16px 12px 6px;
+  z-index: 5;
+}
+
+.counter-text {
+  font-size: 16px;
+  font-weight: bold;
+  color: #3a1c71;
+  background: rgba(255, 255, 255, 0.8);
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #555;
+}
+
+.balloon-container {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 26px 34px;
+  padding: 30px 24px 60px;
+  overflow-y: auto;
+}
+
+/* ===== بادکنک‌ها ===== */
+.balloon {
+  width: 96px;
+  height: 122px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  position: relative;
+  cursor: pointer;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.65), transparent 42%), var(--b-color, #ff6b6b);
+  box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.18), 0 8px 18px rgba(0, 0, 0, 0.15);
+  animation: floatBalloon 3.2s ease-in-out infinite;
+  transition: transform 0.18s;
+  user-select: none;
+}
+
+.balloon:hover {
+  transform: scale(1.08);
+}
+
+.balloon:active {
+  transform: scale(0.95);
+}
+
+/* گره بادکنک */
+.balloon::before {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid var(--b-color, #ff6b6b);
+}
+
+/* نخ بادکنک */
+.balloon::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 52px;
+  background: rgba(80, 80, 80, 0.45);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* متن داخل بادکنک (اختیاری) */
+.balloon-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  pointer-events: none;
+}
+
+@keyframes floatBalloon {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+/* انیمیشن ترکیدن */
+.balloon.popped {
+  animation: popBalloon 0.35s forwards;
+  pointer-events: none;
+}
+
+@keyframes popBalloon {
+  0% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.3); opacity: 0.8; }
+  100% { transform: scale(0.2); opacity: 0; }
+}
+
+/* ===== پنجره پیام (مودال) ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(20, 10, 40, 0.6);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-card {
+  background: #fff;
+  width: 100%;
+  max-width: 380px;
+  padding: 28px 24px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  animation: modalPop 0.3s ease-out;
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.75); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-emoji {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-size: 20px;
+  color: #3a1c71;
+  margin-bottom: 10px;
+}
+
+.modal-text {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #444;
+  margin-bottom: 22px;
+}
+
+/* ===== صفحه نهایی جشن ===== */
+#final-screen {
+  background: linear-gradient(135deg, #3a1c71 0%, #5e2b97 45%, #d76d77 100%);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.celebration-content {
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+  max-width: 600px;
+  animation: fadeInUp 0.8s ease-out;
+  position: relative;
+  z-index: 2;
+}
+
+.emoji-top {
+  font-size: 60px;
+  margin-bottom: 10px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.birthday-title {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.birthday-name {
+  font-size: 24px;
+  font-weight: normal;
+  color: #ffd700;
+  margin-bottom: 18px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.photo-frame {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffd700;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  background: #fff;
+  display: none;
+}
+
+.photo-frame.has-photo {
+  display: block;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.birthday-message {
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 18px 20px;
+  border-radius: 14px;
+  backdrop-filter: blur(4px);
+}
+
+.signature {
+  font-size: 15px;
+  color: #ffd700;
+  margin-bottom: 18px;
+}
+
+.replay-btn {
+  background: #ffd700;
+  color: #3a1c71;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s;
+}
+
+.replay-btn:hover {
+  transform: scale(1.05);
+}
+
+#confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ===== موبایل ===== */
+@media (max-width: 600px) {
+  .balloon {
+    width: 78px;
+    height: 100px;
+  }
+  .balloon::after {
+    height: 38px;
+  }
+  .balloon-container {
+    gap: 20px 24px;
+    padding: 20px 12px 40px;
+  }
+  .birthday-title { font-size: 28px; }
+  .birthday-name { font-size: 20px; }
+  .photo-frame { width: 140px; height: 140px; }
+  .birthday-message { font-size: 14px; padding: 14px; }
+}

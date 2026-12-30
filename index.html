@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سورپرایز تولد خاله منیره 🎈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== صفحه شروع ===== -->
+  <div id="intro-screen" class="screen active">
+    <div class="intro-card">
+      <div class="intro-emoji">🎈🎂🎈</div>
+      <h1>یه سورپرایز مخصوص خاله منیره</h1>
+      <p>آماده‌ای بادکنک‌ها رو بترکونی؟</p>
+      <button id="start-btn" class="btn-primary">شروع جشن 🎉</button>
+    </div>
+  </div>
+
+  <!-- ===== صفحه بازی بادکنک‌ها ===== -->
+  <div id="balloon-screen" class="screen">
+    <div class="top-bar">
+      <div class="counter-text">
+        بادکنک‌های باقی‌مونده: <span id="remaining-count">۷</span> از ۷
+      </div>
+      <div class="hint">👆 روی هر بادکنک کلیک کن تا پیامش باز بشه</div>
+    </div>
+
+    <div id="balloon-container" class="balloon-container"></div>
+  </div>
+
+  <!-- ===== پنجره پیام بادکنک ===== -->
+  <div id="message-modal" class="modal">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modal-emoji">💖</div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-text" id="modal-text"></p>
+      <button id="modal-close-btn" class="btn-primary">ادامه 🎈</button>
+    </div>
+  </div>
+
+  <!-- ===== صفحه نهایی جشن تولد ===== -->
+  <div id="final-screen" class="screen">
+    <div class="celebration-content">
+      <div class="emoji-top">🎂</div>
+      <h1 class="birthday-title">تولدت مبارک!</h1>
+      <h2 class="birthday-name">خاله منیره عزیز</h2>
+      <div class="photo-frame" id="photo-frame"></div>
+      <p class="birthday-message" id="birthday-message"></p>
+      <div class="signature">با عشق — پارسا ❤️</div>
+      <button id="replay-btn" class="replay-btn">از اول ببین 🎈</button>
+    </div>
+    <canvas id="confetti-canvas"></canvas>
+    <audio id="bg-music" loop preload="auto">
+      <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
